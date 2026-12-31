@@ -1,0 +1,67 @@
+== worked example
+worked example: 5 of 729 divisions keep the promise, 0 leave nobody envious;
+  share.py returns the one in the paper, in one round
+== where the promise fails
+six goods, submodular chooser: 83 of 729 divisions are EFX for the other two, the chooser envies in all; 19 are EFX for all three
+six goods, supermodular chooser: 83 of 729 divisions are EFX for the other two, the chooser envies in all; 19 are EFX for all three
+six goods: no partition leaves all three parts free for the chooser
+seven goods, submodular pair, additive chooser: 202 of 2187 divisions are EFX for the pair, the chooser envies in all; 31 are EFX for all three
+seven goods, supermodular pair, additive chooser: 202 of 2187 divisions are EFX for the pair, the chooser envies in all; 31 are EFX for all three
+four goods, strict order of priority: 0 of 81 divisions; 1 if the second person is only promised EFX
+eight chores: 36 of 6561 divisions are EFX for all three, none leaves the chooser without envy
+five goods: a comparative order that no list of values reproduces
+== the method
+share.py: 60000 profiles with 0 to 12 goods, all divisions pass the literal check; most rounds 11
+share.py: 30625 runs from every good division of 700 small profiles, all pass
+share.py: 1797 runs from stored divisions that lead to the rare steps, all pass
+share.py: 10000 profiles of people whose order no list of values reproduces, all pass
+steps reached: (8.1) 293, 7a 396, 7b 308, 8a 291, 8b 289, Case I 691, H = B 14237, I1 35752, I2 33, J > A 297, Step 5 1738
+== controls (must fail)
+control fails as it should: shortcut without repairs: 1319 of 2000 divisions rejected
+control fails as it should: tampered worked example rejected
+control fails as it should: six goods, submodular chooser: the method stops at step (6.3), (6.4)
+control fails as it should: seven goods, submodular pair: the method stops at step 7a
+== all pairs of orders, up to five goods
+1 goods: 1 orders up to renaming, 1 pairs, each with at least 1 partition(s) free in all three parts
+2 goods: 1 orders up to renaming, 2 pairs, each with at least 1 partition(s) free in all three parts
+3 goods: 2 orders up to renaming, 24 pairs, each with at least 1 partition(s) free in all three parts
+4 goods: 14 orders up to renaming, 4704 pairs, each with at least 1 partition(s) free in all three parts
+5 goods: 546 orders up to renaming, 35773920 pairs, each with at least 1 partition(s) free in all three parts
+== Lean
+⚠ [2997/3000] Built Orders (35s)
+warning: Orders.lean:95:61: Variable name `hx` is not explicitly referenced.
+
+The binding can be removed (if unused) or named `_` (if used implicitly).
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2999/3000] Built Boundary (26s)
+Build completed successfully (3000 jobs).
+'check_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'check_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXOrders.strict_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXOrders.compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXOrders.monotone_of_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.order5_comparative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.order5_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.order5_not_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.a7sub_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.b7sub_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.seven_goods_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.seven_goods_sub_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.a7sup_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.b7sup_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.seven_goods_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.seven_goods_sup_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.u6sub_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.six_goods_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.six_goods_sub_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.u6sup_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.six_goods_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.six_goods_sup_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.four_goods_priority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.four_goods_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.eight_chores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EFXBoundary.eight_chores_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+axioms: 26 results, only propext, Classical.choice, Quot.sound
+false statements: both rejected
+FULL CHECKS PASSED

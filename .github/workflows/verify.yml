@@ -1,0 +1,73 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Digests of every shipped file
+        run: |
+          sha256sum -c --strict --quiet SHA256SUMS
+      - name: Quick checks, compared with the recorded output
+        run: |
+          set -euo pipefail
+          python3 --version
+          PYTHON="$(command -v python3)" ./verify.sh | tee "$RUNNER_TEMP/quick.txt"
+          diff "$RUNNER_TEMP/quick.txt" output/verify-quick.txt
+      - name: The example of the README
+        run: |
+          set -euo pipefail
+          python3 share.py 15,20,10,40,5,10 5,40,20,10,15,10 5,30,5,40,5,15 --goods "bookcase,sofa,record player,bicycle,coffee maker,rug" --names Ash,Blake,Casey | tee "$RUNNER_TEMP/share.txt"
+          grep -qx 'Casey receives: bicycle' "$RUNNER_TEMP/share.txt"
+      - name: No shipped file changed
+        run: |
+          sha256sum -c --strict --quiet SHA256SUMS
+          test -z "$(git status --porcelain)"
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      ELAN_VERSION: v4.5.0
+      ELAN_SHA256: 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Lean version manager, pinned by digest
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o elan.tar.gz "https://github.com/leanprover/elan/releases/download/$ELAN_VERSION/elan-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$ELAN_SHA256  elan.tar.gz" | sha256sum -c --strict
+          tar xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Full checks, with a clean download of the compiled Mathlib library
+        run: |
+          set -euo pipefail
+          test ! -e lean/.lake
+          test ! -e "$HOME/.cache/mathlib"
+          PYTHON="$(command -v python3)" ./verify.sh full 2>&1 | tee "$RUNNER_TEMP/full.txt"
+          test "$(tail -n 1 "$RUNNER_TEMP/full.txt")" = "FULL CHECKS PASSED"
+          (cd lean && lake --version && git -C .lake/packages/mathlib rev-parse HEAD)
+      - name: No shipped file changed
+        run: |
+          sha256sum -c --strict --quiet SHA256SUMS
+          test -z "$(git status --porcelain)"

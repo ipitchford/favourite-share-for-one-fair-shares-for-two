@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "A favourite share for one, fair shares for two: dividing indivisible things among three people"
+abstract: "Unrefereed research candidate. Question: Three people must divide a collection of indivisible things, without money. How much freedom from envy can they be promised? Result: One of them, named in advance, can always be given a share they like at least as much as either other share. The other two each get a share for which any envy disappears as soon as any one thing is taken out of the envied share (EFX, envy-free up to any good). This holds for any number of things and for all people whose comparisons are consistent: adding the same thing to two bundles never changes how the two compare. Values given as points, with zeros and ties, are the main case. Method: With whole-number points of total N for one of the two EFX people and m things, a division is found in at most (N+1)(m+1)^2 rounds. This is proved in the paper but not in Lean. The program share.py carries this out and prints the comparisons that show the result is right. Where it stops: Printed examples show that the promise can fail from 6 things if the chooser is inconsistent, from 7 if both others are, from 4 if a strict order of priority is demanded, and from 8 for chores in place of goods. For up to 7 chores it holds by a computer search in an earlier release, without an independent certificate for the case of 7. Scope: Three people only; honest reports are assumed; envy of a single prized thing may remain; no money and no sharing of a single thing; exact polynomial time is open. Earlier work: That three additive people can all be EFX is the theorem of Chaudhury, Garg and Mehlhorn; the envy-free person is what is added. The set-up of the proof follows Alkassar, Ashuri, Fouz and Mehlhorn. We found no earlier statement of the main theorem in the literature and public repositories searched up to 31 December 2026. One record of 27 December 2026 remains unread: its files are restricted, and its title, “Complete EFX allocations with one free agent, and for four agents and 11 goods”, could describe a related result. Assurance: The proofs, the paper and the programs were prepared with extensive use of AI systems. Theorem 1 and Corollary 2 are checked by Lean; the other proofs and the programs were checked by separate AI-assisted review and recomputation. No review by a human specialist is recorded, and the paper has not been peer reviewed. Lean covers the main theorem with its corollary and the examples at their printed sizes. The method, its bound and the passage to larger numbers are proved in the paper only. Files: favourite-share-for-one-fair-shares-for-two.zip holds the paper with its source, the program, the checks, the Lean files and the documentation. The separate PDF is the paper alone. Author and licence: Author: Anonymous. Everything in this release, the programs included, is dedicated to the public domain under CC0-1.0. The fonts embedded in the PDF file keep their own licences (licences/FONTS.txt). Cited works keep their own rights."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-31"
+doi: "10.5281/zenodo.25838677"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25838677"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25838676"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/favourite-share-for-one-fair-shares-for-two"
+url: "https://evidencepress.org/releases/favourite-share-for-one-fair-shares-for-two/"
+license:
+  - CC0-1.0
+keywords:
+  - "fair division"
+  - "indivisible goods"
+  - "envy-freeness"
+  - "EFX"
+  - "envy-free up to any good"
+  - "three agents"
+  - "comparative orders"
+  - "additive valuations"
+  - "chores"
+  - "Lean 4"
+  - "formal proof"
+preferred-citation:
+  type: article
+  title: "A favourite share for one, fair shares for two: dividing indivisible things among three people"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25838677"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed; not peer reviewed"

@@ -1,0 +1,248 @@
+{
+ "schemaVersion": "1.0",
+ "note": "The comparison rests on searches of limited scope made on 31 December 2026; it is not a proof of priority. The entries under searches are a selection; search-record.md lists the recorded queries. \"query\" is the string as it was sent, copied from the log, \"corpus\" the service that received it, \"field\" a restriction, and \"result\" what came back. The words used under verdict and the field name sourcesReadInFull are fixed by the file format; readWhat says what was read of each source.",
+ "contributionMap": [
+  {
+   "claim": "One prescribed person envy-free and the other two EFX, for three comparative orders and any number of goods",
+   "unit": "statement",
+   "paperLocation": "Theorem 1 and Corollary 2",
+   "searches": [
+    {
+     "date": "2026-12-31",
+     "query": "EFX AND \"envy-free\" AND (designated OR prescribed OR prioritized OR priority) AND indivisible",
+     "corpus": "OpenAlex",
+     "field": "title and abstract, from 2017",
+     "result": "4 hits, first 4 read. No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "EFX AND \"three agents\"",
+     "corpus": "OpenAlex",
+     "field": "title and abstract, from 2017",
+     "result": "59 hits, first 50 read. No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "EFX AND \"envy-free\" AND \"one agent\"",
+     "corpus": "OpenAlex",
+     "field": "title and abstract, from 2017",
+     "result": "9 hits, first 9 read. No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "\"three agents\" additive EFX allocation where one agent is envy-free and the other two EFX, indivisible goods",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "\"mixed\" fairness criteria \"some agents\" EF \"other agents\" EFX or EF1 indivisible goods \"different fairness notions\" agents allocation existence",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "cites:W3040731779|W4386422335",
+     "corpus": "OpenAlex",
+     "field": "citing works; the W numbers are OpenAlex identifiers",
+     "result": "263 records, titles and abstracts. No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "EFX three agents envy-free",
+     "corpus": "GitHub",
+     "field": "issues",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    }
+   ],
+   "closestPriorWork": "Chaudhury, Garg and Mehlhorn: three additive people can all be EFX. Hosseini, Khurana, Pathak and Vaish, Theorem 4: chooser envy-free, one person EFX, one with the maximin share. Babaioff and Frosh: chooser with a top bundle, one person EFX, one with the maximin share and epistemic EFX. Bu, Li, Liu, Song and Tao: the question with EF1. A restricted record of 27 December 2026 (doi:10.5281/zenodo.25694777) was not read.",
+   "verdict": "new-in-bounded-search"
+  },
+  {
+   "claim": "Proof by a best good division, a minimal critical part and an exchange argument",
+   "unit": "proof",
+   "paperLocation": "Sections 3 and 4",
+   "searches": [
+    {
+     "date": "2026-12-31",
+     "query": "EFX three agents additive short proof \"envy-free\" chooser picks favourite \"the other two\" EFX partition December 2026 arXiv",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "EFX AND chooser",
+     "corpus": "OpenAlex",
+     "field": "title and abstract, from 2017",
+     "result": "7 hits, first 7 read. No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "\"favorite bundle\" EFX additive",
+     "corpus": "GitHub",
+     "field": "code",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "cites:W4403587994|W4383558054",
+     "corpus": "OpenAlex",
+     "field": "citing works; the W numbers are OpenAlex identifiers",
+     "result": "93 records, titles and abstracts. No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    }
+   ],
+   "closestPriorWork": "The set-up follows Proof One of Alkassar, Ashuri, Fouz and Mehlhorn (most valuable feasible bundle, minimal infeasible subset, balanced cut); starting partition and cutting tools from Plaut and Roughgarden. Section 7 of the paper lists the steps that replace their last claim.",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "A method with at most (N+1)(m+1)^2 rounds, and a version that weakens one guarantee only",
+   "unit": "method",
+   "paperLocation": "Theorem 3, Section 5",
+   "searches": [
+    {
+     "date": "2026-12-31",
+     "query": "EFX allocation three agents additive valuations polynomial time algorithm open problem pseudo-polynomial complexity",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "approximate EFX three agents \"polynomial time\" \"1-ε\" EFX additive goods all items allocated Chaudhury Garg Mehlhorn potential function rounding FPTAS",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "computing EFX allocations constant number of agents PLS hardness additive valuations query complexity 2026 arXiv",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    }
+   ],
+   "closestPriorWork": "Chaudhury, Garg and Mehlhorn gave a pseudo-polynomial method for three-person EFX; counting improvements by a fixed factor is a device of Chaudhury, Kavitha, Mehlhorn and Sgouritsa; repair by single moves is in Akrami and co-authors.",
+   "verdict": "partially-known-cited"
+  },
+  {
+   "claim": "Failure from 6 and 7 goods for inconsistent people, and from 4 goods for a strict order of priority",
+   "unit": "object",
+   "paperLocation": "Theorem 4, Section 6",
+   "searches": [
+    {
+     "date": "2026-12-31",
+     "query": "EFX nonexistence three agents submodular valuation counterexample two additive agents one submodular agent existence smallest number of goods",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "EF-prior ordering of agents each higher priority agent does not envy lower priority EF1 EFX prioritized fair division counterexample lexicographic order agents",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "ordinal submodularity every monotone preference order on sets represented by a submodular utility function Chambers Echenique supermodularity ordinal",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    },
+    {
+     "date": "2026-12-31",
+     "query": "EFX allocations agents with cancelable valuations comparative probability orders non-representable by additive valuations separable ordinal preferences over bundles",
+     "corpus": "web search",
+     "result": "No statement that gives one prescribed person freedom from envy and the other two EFX was found among the hits."
+    }
+   ],
+   "closestPriorWork": "The threshold for a fixed partition (Dugongue, Nara3544, Atashbar), submodular realisations (Hosseini and co-authors; Akrami and co-authors), supermodular representations (Chambers and Echenique), and the eight-chore example of the release Nine chores for three agents.",
+   "verdict": "partially-known-cited"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "E. Alkassar, A. Ashuri, M. Fouz, K. Mehlhorn, EFX Exists for Three Agents with One General Valuation and Two Compatible Valuations, arXiv:2611.37774v2",
+   "usedFor": "closest proof",
+   "readWhat": "whole paper",
+   "date": "2026-12-31",
+   "evidenceLocator": "https://arxiv.org/abs/2611.37774"
+  },
+  {
+   "citation": "B. R. Chaudhury, J. Garg, K. Mehlhorn, EFX Exists for Three Agents, arXiv:2002.05119",
+   "usedFor": "the three-person theorem",
+   "readWhat": "Sections 2 to 6 and the conclusion",
+   "date": "2026-12-31",
+   "evidenceLocator": "https://arxiv.org/abs/2002.05119"
+  },
+  {
+   "citation": "H. Akrami and co-authors, EFX Allocations: Simplifications and Improvements, arXiv:2205.07638",
+   "usedFor": "simpler proof with weaker assumptions",
+   "readWhat": "Section 4",
+   "date": "2026-12-31",
+   "evidenceLocator": "https://arxiv.org/abs/2205.07638"
+  },
+  {
+   "citation": "H. Hosseini, P. Khurana, S. Pathak, R. Vaish, To EFX OR to MMS, That is the Question, arXiv:2608.10397v2",
+   "usedFor": "nearest statement",
+   "readWhat": "Theorem 4 with its proof, and Corollary 1",
+   "date": "2026-12-31",
+   "evidenceLocator": "https://arxiv.org/abs/2608.10397"
+  },
+  {
+   "citation": "M. Babaioff, G. Frosh, Near-Optimal Best-of-Both-Worlds Fairness for Few Agents, arXiv:2602.14668v2",
+   "usedFor": "near statement",
+   "readWhat": "Lemma 3.2 and Algorithm 1",
+   "date": "2026-12-31",
+   "evidenceLocator": "https://arxiv.org/abs/2602.14668"
+  },
+  {
+   "citation": "B. Berger, A. Cohen, M. Feldman, A. Fiat, (Almost Full) EFX Exists for Four Agents (and Beyond), arXiv:2102.10654",
+   "usedFor": "nice cancelable valuations",
+   "readWhat": "Definitions 2.1 and 2.2, Appendix A",
+   "date": "2026-12-31",
+   "evidenceLocator": "https://arxiv.org/abs/2102.10654"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Three people only.",
+   "closingQuestion": "Can four additive people be promised one envy-free share and three EFX shares?",
+   "triedOrSearched": "A preprint of December 2026 announces EFX for four additive people, without an envy-free person.",
+   "estimatedCost": "further research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "No proof and no counterexample is known to us.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "The exact method is bounded by the total of one person's points.",
+   "closingQuestion": "Is there a polynomial-time method for an exact division?",
+   "triedOrSearched": "The literature found describes three-person EFX as pseudo-polynomial.",
+   "estimatedCost": "further research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Open also for three-person EFX without a chooser, as far as the search shows.",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Exactly one inconsistent person other than the chooser.",
+   "closingQuestion": "Does the promise hold in this case?",
+   "triedOrSearched": "The proof uses consistency of all three people; the printed failures need an inconsistent chooser or two inconsistent others.",
+   "estimatedCost": "further research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "Neither a proof nor a counterexample was found.",
+   "whyNotClosedNow": ""
+  }
+ ],
+ "extensionScout": {
+  "by": "Evidence Press (AI-assisted)",
+  "date": "2026-12-31",
+  "proposals": [
+   "comparative orders in place of additive values",
+   "a method with a bound on the number of rounds",
+   "examples that mark where the promise stops",
+   "four people"
+  ],
+  "actions": [
+   "the first three were carried out: Theorems 1, 3 and 4",
+   "four people remain open"
+  ]
+ }
+}

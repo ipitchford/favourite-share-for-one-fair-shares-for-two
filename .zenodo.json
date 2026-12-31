@@ -1,0 +1,162 @@
+{
+ "title": "A favourite share for one, fair shares for two: dividing indivisible things among three people",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> A favourite share for one, fair shares for two: dividing indivisible things among three people</p><p><strong>Question.</strong> Three people must divide a collection of indivisible things, without money. How much freedom from envy can they be promised?</p><p><strong>Result.</strong> One of them, named in advance, can always be given a share they like at least as much as either other share. The other two each get a share for which any envy disappears as soon as any one thing is taken out of the envied share (EFX, envy-free up to any good). This holds for any number of things and for all people whose comparisons are consistent: adding the same thing to two bundles never changes how the two compare. Values given as points, with zeros and ties, are the main case.</p><p><strong>Method.</strong> With whole-number points of total N for one of the two EFX people and m things, a division is found in at most (N+1)(m+1)^2 rounds. This is proved in the paper but not in Lean. The program share.py carries this out and prints the comparisons that show the result is right.</p><p><strong>Where it stops.</strong> Printed examples show that the promise can fail from 6 things if the chooser is inconsistent, from 7 if both others are, from 4 if a strict order of priority is demanded, and from 8 for chores in place of goods. For up to 7 chores it holds by a computer search in an earlier release, without an independent certificate for the case of 7.</p><p><strong>Scope.</strong> Three people only; honest reports are assumed; envy of a single prized thing may remain; no money and no sharing of a single thing; exact polynomial time is open.</p><p><strong>Earlier work.</strong> That three additive people can all be EFX is the theorem of Chaudhury, Garg and Mehlhorn; the envy-free person is what is added. The set-up of the proof follows Alkassar, Ashuri, Fouz and Mehlhorn. We found no earlier statement of the main theorem in the literature and public repositories searched up to 31 December 2026. One record of 27 December 2026 remains unread: its files are restricted, and its title, “Complete EFX allocations with one free agent, and for four agents and 11 goods”, could describe a related result.</p><p><strong>Assurance.</strong> The proofs, the paper and the programs were prepared with extensive use of AI systems. Theorem 1 and Corollary 2 are checked by Lean; the other proofs and the programs were checked by separate AI-assisted review and recomputation. No review by a human specialist is recorded, and the paper has not been peer reviewed. Lean covers the main theorem with its corollary and the examples at their printed sizes. The method, its bound and the passage to larger numbers are proved in the paper only.</p><p><strong>Files.</strong> favourite-share-for-one-fair-shares-for-two.zip holds the paper with its source, the program, the checks, the Lean files and the documentation. The separate PDF is the paper alone.</p><p><strong>Author and licence.</strong> Author: Anonymous. Everything in this release, the programs included, is dedicated to the public domain under CC0-1.0. The fonts embedded in the PDF file keep their own licences (licences/FONTS.txt). Cited works keep their own rights.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-31",
+ "keywords": [
+  "fair division",
+  "indivisible goods",
+  "envy-freeness",
+  "EFX",
+  "envy-free up to any good",
+  "three agents",
+  "comparative orders",
+  "additive valuations",
+  "chores",
+  "Lean 4",
+  "formal proof"
+ ],
+ "notes": "Everything in this release, the programs included, is dedicated to the public domain under CC0-1.0. The fonts embedded in the PDF file keep their own licences (licences/FONTS.txt). Cited works keep their own rights. Not peer reviewed.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/favourite-share-for-one-fair-shares-for-two/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/favourite-share-for-one-fair-shares-for-two/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1145/3616009",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2205.07638",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2611.37774",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1137/19M124397X",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2608.10397",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2602.14668",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2211.16143",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/1811.10859",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2612.45371",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2102.10654",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2608.08864",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2604.18216",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/1907.04596",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2412.00254",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://arxiv.org/abs/2608.08966",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1214/aoms/1177706260",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jet.2008.06.004",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1145/3355902",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25822438",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/Dugongue/MathProofs/blob/306f7ffa9df0e9e504bf40df243296dd7da0adc7/AdditiveEFX/negative/Proof.md",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://github.com/Nara3544/efx-four-agents-ten-goods/blob/6b02dfa426936c9270f48d529c5e9942df0f3319/SECRETIVE.md",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.5281/zenodo.25694777",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.23234193",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.23284137",
+   "relation": "references",
+   "scheme": "doi"
+  }
+ ],
+ "doi": "10.5281/zenodo.25838677"
+}

@@ -1,0 +1,582 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,microtype,enumitem,float,tikz,xurl}
+\usepackage[skip=7pt]{caption}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A favourite share for one, fair shares for two},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{exchange}{Exchange lemma}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newcommand{\G}{\mathcal G}
+\newcommand{\less}{\smallsetminus}
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\eps}{\varepsilon}
+\usepackage{etoolbox}
+\apptocmd{\thebibliography}{\setlength{\itemsep}{1pt}\setlength{\parsep}{1pt}}{}{}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2em
+\allowdisplaybreaks[1]
+\title{\bfseries A favourite share for one, fair shares for two\\[3pt]
+\large Dividing indivisible things among three people}
+\author{Anonymous}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Three people must share a collection of indivisible things, without money. We prove that one of them, named in
+advance, can always be given a share they like at least as much as either other share, while the other two each
+receive a share that is \emph{envy-free up to any good} (EFX): whatever envy they feel towards another share
+disappears as soon as any one thing is taken out of it. This holds for any number of things, and for all people whose
+comparisons are consistent in the sense that adding the same thing to two bundles never changes how the two compare.
+Additive values, with zeros and ties, are the main case. The proof has been checked by computer in Lean~4. It also
+gives a method, proved here but not formally checked: with a budget of $N$ whole points, an exact division is found in at most $(N+1)(m+1)^2$ rounds of polynomial length for $m$
+things. Four printed examples show how the promise fails when the setting is loosened, and one of them shows that the same
+promise cannot be made for chores.
+\end{abstract}
+
+\section{Three people and an empty flat}
+
+Ash, Blake and Casey are giving up a shared flat. Six things belong to all of them, and nobody wants to sell
+anything or pay anyone. Each spreads 100 points over the six things.
+
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& bookcase & sofa & record player & bicycle & coffee maker & rug\\\midrule
+Ash & 15 & 20 & 10 & 40 & 5 & 10\\
+Blake & 5 & 40 & 20 & 10 & 15 & 10\\
+Casey & 5 & 30 & 5 & 40 & 5 & 15\\\bottomrule
+\end{tabular}
+\end{center}
+
+There are $3^6=729$ ways to hand out the things, and every one of them leaves somebody preferring another share to
+their own. Ash and Casey both badly want the bicycle, and only one of them can have it. So a perfect answer does not exist, and some envy has to be
+accepted. The question is how much, and whose.
+
+Here is a promise that sounds too generous. \emph{Casey will envy nobody at all. Ash and Blake may feel some envy, but only
+of the mildest kind: take any single thing out of the share they envy, even the least of it, and the envy is gone.}
+We show that this promise can always be kept, whatever points the three people give and however many things there are. Nor
+does it matter who plays Casey's part. That can be settled beforehand, by agreement or by drawing lots.
+
+\paragraph{Watching it work.} Blake sorts the things into three piles that are all acceptable to Blake, and Casey takes the best one.
+\begin{itemize}
+\item Casey: bookcase, bicycle, coffee maker (50 of Casey's points). Blake: the sofa. Ash: record player and rug.
+\end{itemize}
+Casey is happy and so is Blake. Ash is not. Ash's pile is worth 20 to Ash, and Casey's would be worth 55 even without the coffee
+maker. The trouble has a small core: \emph{the bicycle alone} already beats everything Ash has. So let Casey keep only that core (Figure~\ref{fig:idea}). It
+is still Casey's favourite. Blake now cuts the five other things into two parts, and Ash takes the better one.
+\begin{itemize}
+\item Casey: the bicycle. Blake: record player, coffee maker, rug. Ash: bookcase and sofa.
+\end{itemize}
+Casey has 40 points and sees 35 and 25 elsewhere. Blake has 45, and sees 45 and 10. Ash has 35, and sees 25 in Blake's
+share. Ash does envy the bicycle, but that is a single thing, and without it Casey has nothing. The promise is kept. Only five of the
+729 divisions keep it.
+
+One example proves little. Casey was lucky that the core of the trouble was still a favourite, and Ash was lucky that the
+new part was good enough. The main theorem says, in effect, that luck is not needed. When a first repair does not
+finish the job, it exposes another division that is better in a definite sense, and this can happen only finitely often.
+
+\paragraph{Where the promise stops.} It breaks as soon as the setting is loosened. If Casey's tastes are not
+consistent, six things can defeat it. If those of Ash and Blake are not, seven can. If the three are placed in a strict pecking order, four are
+enough. And if the things are chores to be done and not goods to be enjoyed, eight
+are enough. People who share good things can be promised something that people who share burdens cannot.
+
+\section{The results}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,every node/.style={align=center}]
+\newcommand{\bx}[6]{\draw[thick,fill=#5,rounded corners=1.5pt] (#1,#2) rectangle ++(#3,#4) node[midway]{#6};}
+% panel 1
+\node at (2,3.75) {\textbf{1.} The best $A$ the others accept};
+\bx{0}{2.2}{4}{1}{black!4}{}
+\bx{0}{2.2}{1.1}{1}{blue!12}{$A$}
+\bx{1.1}{2.2}{1.1}{1}{orange!18}{$B$}
+\bx{2.2}{2.2}{1.8}{1}{green!14}{}
+\draw[thick,densely dashed,fill=green!38] (2.32,2.32) rectangle (3.3,3.08) node[midway]{$D$};
+\node at (3.64,2.7) {$W$};
+\node at (.55,1.9) {Ash}; \node at (1.65,1.9) {Blake}; \node at (3.1,1.9) {Casey};
+\node[text width=4.2cm,anchor=north] at (2,1.6) {Ash objects to Casey's share $C=D\cup W$. The core $D$ is worth more to Ash than $A$.};
+% panel 2
+\node at (7.4,3.75) {\textbf{2.} Casey keeps only $D$};
+\bx{5.4}{2.2}{1.5}{1}{black!6}{$P$}
+\bx{6.9}{2.2}{1.5}{1}{black!6}{$Q$}
+\bx{8.4}{2.2}{1}{1}{green!38}{$D$}
+\node at (6.9,1.9) {Blake cuts the rest}; \node at (8.95,1.9) {Casey};
+\node[text width=4.2cm,anchor=north] at (7.4,1.6) {$D$ is still Casey's favourite, and Blake accepts either part.};
+% panel 3
+\node at (12.8,3.75) {\textbf{3.} Ash takes the better part};
+\bx{10.8}{2.2}{1.6}{1}{blue!12}{$X$}
+\bx{12.4}{2.2}{1.4}{1}{orange!18}{$Y$}
+\bx{13.8}{2.2}{1}{1}{green!38}{$D$}
+\node at (11.6,1.9) {Ash}; \node at (13.1,1.9) {Blake}; \node at (14.3,1.9) {Casey};
+\node[text width=4.2cm,anchor=north] at (12.8,1.6) {If $X$ is good enough for Ash, we are done. If not, some share better than $A$ was possible.};
+\end{tikzpicture}
+\caption{The main idea. $A$ is the best share for Ash among all divisions that already satisfy Blake and Casey. If it
+fails, the smallest troublesome part $D$ goes to Casey and everything else is cut again. Panel~3 is where the work lies: Steps~4 to~8
+of the proof show that its second outcome contradicts the choice of $A$.}\label{fig:idea}
+\end{figure}
+
+A finite set $M$ of $m$ \emph{goods} is to be divided completely into bundles $X$ for person $a$, $Y$ for person $b$, and $Z$
+for person $c$, the \emph{chooser}. In the story these are Ash, Blake and Casey. Bundles may be empty.
+
+\begin{definition}
+A \emph{comparative order} is a way $\preceq$ of comparing all bundles in which any two bundles can be compared; comparisons are
+transitive; $\varnothing\preceq\{g\}$ for each good $g$; and for a good $g$ outside $S$ and $T$,
+\[ S\preceq T \quad\text{if and only if}\quad S\cup\{g\}\preceq T\cup\{g\}. \]
+Ties and worthless goods are allowed. The person \emph{accepts} a bundle $Y$ against a bundle $S$ if $S\less\{g\}\preceq Y$
+for \emph{every} $g\in S$. A person who accepts their own bundle against the others is \emph{EFX}. A person for whom no other bundle is
+strictly better than their own is \emph{envy-free}.
+\end{definition}
+
+If a person gives each good a number $v(g)\ge0$ and values a bundle by $v(S)=\sum_{g\in S}v(g)$, comparing bundles by value
+is a comparative order. These are the \emph{additive} values of the opening example. Worthless goods are not ignored in
+the definition of EFX: the deletion test covers them too, which is the more demanding convention.
+
+\begin{theorem}\label{thm:main}
+Let $a$, $b$ and $c$ each have a comparative order on the bundles of a finite set of goods. Then all the goods can be divided among
+them so that $c$ is envy-free and $a$ and $b$ are EFX.
+\end{theorem}
+
+\begin{corollary}\label{cor:add}
+The same holds for all nonnegative additive values. It also holds for every value function that never contradicts a
+comparative order, that is, for which $S\preceq T$ implies $v(S)\le v(T)$. Examples are additive values with a cap, and any
+nondecreasing function of an additive value.
+\end{corollary}
+
+\begin{proof}
+Additive values give comparative orders. For the second claim apply Theorem~\ref{thm:main} to the orders. Each comparison it provides passes to the values.
+\end{proof}
+
+For nondecreasing values, the class in the corollary is exactly that of the \emph{nice cancelable} valuations of Berger, Cohen, Feldman and Fiat \cite{BCFF}, who show
+that it includes unit-demand and budget-additive valuations. It is larger than the additive class: some comparative
+orders on five goods are reproduced by no list of values \cite{KPS,Repair}. We do not claim the theorem for every
+\emph{cancelable} valuation, a wider class in which adding a thing may turn a preference into a tie; not all of these are nice \cite[Proposition~A.3]{BCFF}.
+
+\begin{theorem}\label{thm:alg}
+Let $a$ have whole-number values with total $N$, and let $b$ and $c$ have nonnegative rational values. A division as in
+Theorem~\ref{thm:main} is found in at most $(N+1)(m+1)^2$ rounds. Each round takes time polynomial in the length of the input. If instead
+$a$ accepts a guarantee weakened by a factor $1-2\eps$ with $\eps$ rational and $0<\eps<\tfrac12$, while $b$ stays exactly EFX and $c$ exactly envy-free, the
+number of rounds is at most $(J+1)(m+1)^2$, where $J=0$ if $N=0$ and otherwise $J=1+\log N/\log(1+\eps/2)$.
+\end{theorem}
+
+With a budget of $1{,}000$ points and ten things, the bound is $1001\cdot 11^2=121{,}121$ rounds. The method in the package never needed more
+than eleven in the $60{,}000$ random cases of its standard test. Larger or more awkward inputs can need more; the most seen in any test was 59.
+
+\begin{theorem}\label{thm:edge}
+The promise can fail in each of the following settings, for every number of goods or chores from the stated one upwards.
+\begin{enumerate}[label=(\alph*)]
+\item Six goods: $a$ and $b$ additive, $c$ with a suitable strictly increasing value function, which may be taken submodular, or supermodular.
+\item Seven goods: $c$ additive, $a$ and $b$ with strictly increasing value functions, both submodular or both supermodular.
+\item Four goods, all three additive, if the second person must in addition not envy the third.
+\item Eight chores, all three additive.
+\end{enumerate}
+In (a) six is the smallest number, and in (c) four is.
+\end{theorem}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}@{}}
+\toprule
+Setting & One envy-free, two EFX? & Basis\\\midrule
+All three consistent (additive or comparative) & \textbf{always} & Theorem~\ref{thm:main}\\
+Up to five goods, any increasing preferences & \textbf{always} & public notes \cite{Dugongue,Nara,Atashbar}\\
+Chooser not consistent, others additive & \textbf{fails} from 6 & Theorem~\ref{thm:edge}(a), exact threshold\\
+Other two not consistent, chooser additive & \textbf{fails} from 7 & Theorem~\ref{thm:edge}(b); six goods not settled here\\
+Exactly one of the other two not consistent & open & neither proof nor failure known to us\\
+Strict order of priority, all additive & \textbf{fails} from 4 & Theorem~\ref{thm:edge}(c), exact threshold\\
+Chores, all additive & \textbf{fails} from 8 & \cite{Chores}; holds up to 7 by computer search \cite{Chores}\\
+Four people, all additive (one envy-free, three EFX) & open & \\\bottomrule
+\end{tabular}
+\caption{Where the promise holds and where it fails. ``Consistent'' means having a comparative order.}\label{tab:map}
+\end{table}
+
+\paragraph{How this relates to earlier work.} That three additive people can all be EFX is the theorem of Chaudhury, Garg and Mehlhorn \cite{CGM}. An envy-free
+person is in particular EFX, so Theorem~\ref{thm:main} contains that result, but the envy-free person is what is added. We found no earlier
+statement of Theorem~\ref{thm:main}. The nearest ones, and what we took from them, are described in Section~\ref{sec:related}.
+
+\section{Tools}\label{sec:tools}
+
+\subsection{Working with comparisons}
+
+The proof uses comparisons only, and never adds up values. Write $S\preceq_a T$, $S\preceq_b T$, $S\preceq_c T$ for the three orders and $\prec$ for
+strict preference. \emph{Capital letters are always bundles and small letters $e,g,h,t,w,x,y$ are goods.} We write $S+g$ and $S-g$ for adding and removing a good.
+
+\paragraph{Every good may be assumed to have positive worth.} Replace each order $\preceq$ by the finer one in which $S$ comes before $T$ if $S\prec T$, or if they are
+tied and $|S|\le|T|$. This is again a comparative order, since adding $g$ to both sides changes both sizes by one. Now $\varnothing\prec\{g\}$ for every $g$, and every
+comparison in the finer order is true in the original one. So a division that works for the finer orders works for the original
+ones. From here on $\varnothing\prec\{g\}$ always. Ties between bundles may remain.
+
+Three facts follow at once.
+\begin{enumerate}[label=(F\arabic*)]
+\item Common goods can be added or removed on both sides of a comparison.
+\item A bundle is strictly worse than any larger bundle containing it.
+\item If $\{x\}\preceq\{y\}$ and $x,y\in S$, then $S-y\preceq S-x$. So a person accepts $Y$ against $S$ as soon as $S-x\preceq Y$ for \emph{one least good} $x$ of $S$. In particular
+they accept $Y$ against $S$ whenever $S\preceq Y$, and they accept their best bundle against all others.
+\end{enumerate}
+
+\begin{exchange}
+Let $P\preceq P'$ and $Q\preceq Q'$, where $P'$ and $Q'$ are disjoint. Then $P\cup Q\preceq P'\cup Q'$. If one of the two
+comparisons is strict, so is the conclusion.
+\end{exchange}
+\begin{proof}
+Replacing $Q$ by $Q\less P$, we may assume that $P$ and $Q$ are disjoint. Add the goods of $Q\less P'$ to $P\preceq P'$, and the goods of $P'\less Q$ to $Q\preceq Q'$:
+\[ P\cup(Q\less P')\ \preceq\ P'\cup Q\ \preceq\ (P'\less Q)\cup Q'. \]
+Now add the goods of $Q\cap P'$, which lie in neither outer bundle. The result is the claim. Every addition preserves strictness.
+\end{proof}
+
+For additive values this is just the addition of two inequalities. It has one consequence used throughout.
+
+\begin{enumerate}[label=(F\arabic*),resume]
+\item If $(P,Q)$ and $(P',Q')$ are two splits of the same set, then $P\prec P'$ and $Q\preceq Q'$ cannot both hold. Otherwise the set would be strictly worse than itself.
+\end{enumerate}
+
+Call a bundle $K$ \emph{heavy} if no split of its complement $M\less K$ has both parts at least as good as $K$ for the chooser $c$. (For additive values
+this is certain if $K$ is worth more than half of its complement, but it can also happen otherwise.) By (F4), $K$ is heavy as soon as \emph{one} split $(P,Q)$ of its complement has $P\prec_c K$ and $Q\prec_c K$.
+
+\subsection{Good divisions}
+
+A \emph{division} $(X\mid Y,Z)$ gives $X$ to $a$, $Y$ to $b$ and $Z$ to $c$. It is \emph{good} if $b$ accepts $Y$ against $X$ and $Z$, and $Z$ is a best bundle for $c$. So a good
+division satisfies two of the three people, and nothing is asked for $a$. Let $\G$ be the set of bundles $X$ that occur in the first place of a good division. We use the definition mostly in this form:
+\begin{equation}\tag{G}\label{G}
+\parbox{.84\linewidth}{\emph{If $M$ is partitioned into three parts, one part is a best one for $c$, and $b$ accepts another part against the remaining two, then the third part is in $\G$.}}
+\end{equation}
+
+\paragraph{Good divisions exist.} Among all partitions of $M$ into three parts choose one whose worst part is as good as possible for $b$; among these, one whose
+middle part is as good as possible; among these, one whose best part is as good as possible. If $b$ did not accept a part $S$ against a part $S'$, then $S\prec_b S'-g$ for some
+$g\in S'$. Moving $g$ to $S$ would make both parts better than $S$ was, contrary to the choice. So $b$ accepts all three parts. Let $c$ take a best one and give the other two to $a$ and $b$ in either way.
+
+\subsection{Five lemmas}
+
+Suppose from now on that Theorem~\ref{thm:main} fails for $a,b,c$. Let $A\in\G$ be a bundle that is best for $a$ among all bundles in $\G$. Call $K$ \emph{critical} if
+$A\prec_a K$. A critical bundle is not in $\G$. By (F2) every bundle that strictly contains $A$ is critical.
+
+\begin{lemma}[Balancing]\label{l:bal}
+Let $E$, $U$, $U'$ be disjoint. Every split $(T_0,T_0')$ of $E$ can be replaced by a split $(T,T')$ of $E$ such that, for $b$, the worse of $U\cup T$ and $U'\cup T'$ is at least as good as the worse of $U\cup T_0$ and $U'\cup T_0'$, and
+\[ U'\cup(T'-y)\preceq_b U\cup T\ \ (y\in T'),\qquad U\cup(T-y)\preceq_b U'\cup T'\ \ (y\in T). \]
+\end{lemma}
+\begin{proof}
+Choose the split for which the worse of the two bundles is best for $b$. If the first comparison failed for $y$, move $y$ to $T$. The bundle $U\cup T$ gets strictly better, and $U'\cup(T'-y)$ is still strictly better than $U\cup T$ was. So the worse bundle has improved, a contradiction. The other comparison is the same.
+\end{proof}
+
+\begin{lemma}[Cutting]\label{l:cut}
+Let $K$ be critical, and let $(Y,Z)$ be a split of $M\less K$ whose two parts $b$ accepts against $K$. Then there is a split $(P,Q)$ of $M\less K$ such that $(P\mid Q,K)$ and $(Q\mid P,K)$ are both good, $P\prec_c K$ and $Q\prec_c K$. In particular $K$ is heavy.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{l:bal} with $U=U'=\varnothing$. Then $b$ accepts $P$ and $Q$ against each other. Both are at least as good for $b$ as the worse of $Y$ and $Z$, so $b$ accepts both against $K$ as well.
+If $P$ or $Q$ were at least as good as $K$ for $c$, one of these two would be a best part for $c$, $b$ would accept the other, and $K\in\G$ by \eqref{G}. But $K$ is critical.
+\end{proof}
+
+\begin{lemma}[One acceptable part]\label{l:third}
+Let $K$ be critical and $(X,Y)$ a split of $M\less K$. If $b$ accepts $X$ against $K$, then $K$ is heavy or $Y\preceq_c X$.
+\end{lemma}
+\begin{proof}
+If $b$ also accepts $Y$ against $K$, use Lemma~\ref{l:cut}. Otherwise $Y\prec_b K-g\preceq_b X$ for some $g$, so $b$ accepts $X$ against $Y$ too. Suppose $X\prec_c Y$. If $K\preceq_c Y$, then $Y$ is best for $c$, and $K\in\G$ by \eqref{G}, impossible. So $X\prec_c Y\prec_c K$, and $K$ is heavy.
+\end{proof}
+
+\begin{lemma}[Final contradiction]\label{l:last}
+Let $K$ be critical and $(Y,Z)$ a split of $M\less K$. If $b$ accepts $Y$ against $K$ and against $Z$, and accepts $Z$ against $K$, then $Z\prec_c K$.
+\end{lemma}
+\begin{proof}
+$K$ is heavy by Lemma~\ref{l:cut}. If $K\preceq_c Z$, then $Y\prec_c K\preceq_c Z$. So $Z$ is best for $c$, $b$ accepts $Y$, and $K\in\G$, impossible.
+\end{proof}
+
+\begin{lemma}[Balanced cut]\label{l:five}
+Let $A$, $F$, $D$ partition $M$ with $D$ critical, and let $L$ be a bundle strictly inside $F$ such that $D\preceq_b L$ and $b$ accepts $D$ against $L$. Then $M\less D$ has a split whose two parts $b$ accepts against $D$.
+\end{lemma}
+\begin{proof}
+The split is $(S,L)$ with $S=A\cup(F\less L)$. It strictly contains $A$, so $S$ is critical. Suppose $b$ does not accept $S$ against $D$. Then $S\prec_b D\preceq_b L$. In the partition $(S,L,D)$ person $b$ accepts $L$, which is best, and accepts $D$, by assumption against $L$ and because $S\prec_b D$. Now look at a best part for $c$. If it is $S$, let $b$ take $L$, and $D\in\G$. If it is $L$, let $b$ take $D$, and $S\in\G$. If it is $D$, let $b$ take $L$, and $S\in\G$. All are impossible, since $D$ and $S$ are critical.
+\end{proof}
+
+\section{Proof of Theorem \ref{thm:main}}\label{sec:proof}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lp{.80\linewidth}@{}}
+\toprule
+Step 1 & $A$ fails. Find the core $D$ of the bundle to which $a$ objects.\\
+Step 2 & Everything outside $D$ has a balanced cut, so $D$ is heavy.\\
+Step 3 & Give $D$ to $c$. If any part cut from the rest is good enough for $a$, the theorem holds. Assume not.\\
+Step 4 & Then the division looks like panel 1 of Figure~\ref{fig:idea}: $D$ lies in $c$'s bundle.\\
+Step 5 & Move part of $A$ across. This produces another critical bundle, $K$.\\
+Step 6 & Four comparisons for $c$.\\
+Steps 7, 8 & Two cases. Each one offers a division that puts a critical bundle into $\G$, which is impossible.\\\bottomrule
+\end{tabular}
+\caption{Map of the proof.}\label{tab:proof}
+\end{table}
+
+Tags such as (5.6) carry the number of the step in which they are proved.
+
+\step{Step 1. The core of the objection}
+Among all good divisions with $A$ in the first place, choose one, $(A\mid B,C)$, in which $C$ has \emph{as few goods as possible}. The theorem fails, so $a$ does not accept $A$ against $B$ or does not accept $A$ against $C$. Let $H=C$ if $a$ rejects $A$ against $C$, and $H=B$ otherwise. Some $H-g$ is critical. Let
+$D\subseteq H-g$ be a critical set of which no proper subset is critical, and put
+\[ W=H\less D,\qquad R=M\less D. \]
+Then $g\in W$ and $A\subseteq R$. $D$ is not empty, since $\varnothing\preceq_a A$. By minimality $D-x\preceq_a A$ for all $x\in D$, that is, $a$ accepts $A$ against $D$.
+
+\paragraph{Case I: $H=B$, and $b$ accepts $D$ in the partition $(A,D,C\cup W)$.} For $c$ we have $A\preceq_c C\preceq_c C\cup W$ and $D\preceq_c B\preceq_c C\preceq_c C\cup W$. So $(A\mid D,C\cup W)$ is a good division, still with the best bundle $A$ in the first place. Person $a$ accepts $A$ against $D$. As the theorem fails, $a$ rejects $A$ against $C\cup W$. So there are $g'\in C\cup W$ and a critical $D_1\subseteq(C\cup W)-g'$. Part (i) of Step~2 below uses only that a division is good and that a critical set lies in $c$'s bundle without one good. Applied to $(A\mid D,C\cup W)$ and $D_1$, with $D$ in the place of $B$, it gives by Lemma~\ref{l:cut} a split $(P,Q)$ of $M\less D_1$ with $P,Q\in\G$. Hence $P\preceq_a A$ and $Q\preceq_a A\prec_a D$. By the exchange lemma, $P\cup Q\prec_a A\cup D$. But $A\cup D\subseteq M\less D_1=P\cup Q$, a contradiction.
+
+So from now on: \emph{either $H=C$, or $H=B$ and $b$ does not accept $D$ in $(A,D,C\cup W)$.}
+
+\step{Step 2. A balanced cut}
+\emph{Claim: $R$ has a split whose two parts $b$ accepts against $D$.} We find the bundle $L$ of Lemma~\ref{l:five}, with $F=R\less A$.
+
+(i) \emph{$H=C$.} Then $F=B\cup W$. Since $D\subseteq C-g$ and $b$ accepts $B$ against $C$, we have $D\preceq_b B$. Let $L$ be a smallest subset of $B$ with $D\preceq_b L$. Then $L-x\prec_b D$ for each $x\in L$, so $b$ accepts $D$ against $L$. And $L\ne F$ because $W$ is not empty.
+
+(ii) \emph{$H=B$.} Then $F=C\cup W$, and as in Case~I, $F$ is a best part for $c$ in $(A,D,F)$. Person $b$ does not accept $D$ there. Nor does $b$ accept $A$, since then $D\in\G$ by \eqref{G}. A best part is always accepted, so $F$ is strictly better for $b$ than $A$ and than $D$. We claim that $D\prec_b F-x$ for some $x\in F$. If not, $b$ accepts $D$ against $F$, hence rejects $D$ against $A$, so $D\prec_b A$. But then $F-x\preceq_b D\prec_b A$ for all $x$, and $b$ accepts $A$ against both others, which was excluded. Now let $L$ be a smallest subset of $F-x$ with $D\preceq_b L$. As before, $b$ accepts $D$ against $L$, and $L\neq F$. \hfill$\diamond$
+
+By Lemma~\ref{l:cut}, \emph{$D$ is heavy}, and $R$ has a split $(P,Q)$ for which $(P\mid Q,D)$ and $(Q\mid P,D)$ are good.
+
+\step{Step 3. What remains to be shown}
+Let $\G_D$ be the set of bundles $X$ for which $(X\mid R\less X,D)$ is good. It contains $P$ and $Q$. Let $h$ be a least good of $D$ for $a$, and $D^\circ=D-h$. So $a$ accepts a bundle against $D$ exactly when it is at least as good as $D^\circ$. By Step~1, $D^\circ\preceq_a A$.
+
+Suppose some $X\in\G_D$ satisfies $D^\circ\preceq_a X$. Take such an $X$ that is best for $a$ in $\G_D$, and let $Y=R\less X$. If $X\prec_a Y$, then $Q\preceq_a X\prec_a Y$ and $P\preceq_a X$, against (F4). So $Y\preceq_a X$, and $a$ accepts $X$ against $Y$ and against $D$. The division $(X\mid Y,D)$ is good, so it is a division as in the theorem, which we assumed not to exist. Therefore
+\begin{equation}\tag{3.1}\label{31} X\prec_a D^\circ\preceq_a A\qquad\text{for every }X\in\G_D. \end{equation}
+The rest of the proof derives a contradiction from \eqref{31}.
+
+\step{Step 4. The shape of the division}
+Consider the splits $(J,F)$ of $R$ with $A\subseteq J$ for which $b$ accepts $F$ against $J$ and against $D$. The split $(A,R\less A)$ is one of them: for $H=C$ because $R\less A=B\cup W$ contains $B$, which $b$ accepts against $A$, and $D\preceq_b B$; for $H=B$ because $R\less A$ is best for $b$, by (ii). Take a split $(J,F)$ of this kind for which $F$ is worst for $b$.
+
+\begin{equation}\tag{4.1}\label{41} J\prec_c D\prec_c F. \end{equation}
+Suppose $F\preceq_c D$. If $J\preceq_c D$, then $D$ is best for $c$ and $b$ accepts $F$, so $J\in\G_D$; but $D^\circ\preceq_a A\preceq_a J$, against \eqref{31}. If $D\prec_c J$, then $J$ is best for $c$ and $b$ accepts $F$, so $D\in\G$, impossible. Hence $D\prec_c F$. As $D$ is heavy, $J\prec_c D$.
+
+(4.2) \emph{$b$ does not accept $J$ against both $F$ and $D$.} Otherwise, since $F$ is best for $c$, $D\in\G$.
+
+(4.3) \emph{For every $g\in F$: $b$ does not accept $F-g$ against both $J+g$ and $D$; and $F-g\preceq_c D$.} The first part holds because $F-g$ is worse than $F$ for $b$, and $F$ was the worst possible. For the second, suppose $D\prec_c F-g$. As $D$ is heavy, $J+g\prec_c D$, so $F-g$ is the best part of $(J+g,F-g,D)$ for $c$. A best part for $b$ is always accepted by $b$, and it is not $F-g$ by the first part. If it is $J+g$, then $D\in\G$. If it is $D$, then $J+g\in\G$, although it strictly contains $A$. Both are impossible.
+
+Let $e$ be a least good of $F$ for $b$, and $V=F-e$. ($F$ is not empty, by \eqref{41}.)
+
+\paragraph{$J=A$.} Suppose not. Then $J$ strictly contains $A$ and is critical. Its complement is $D\cup F$. It is not heavy, since $J\prec_c D$ and $J\prec_c F$. Apply Lemma~\ref{l:third} to $K=J$ twice. If $b$ accepted $V$ against $J$, it would give $D+e\preceq_c V$. But $V\preceq_c D\prec_c D+e$ by (4.3). If $b$ accepted $D$ against $J$, it would give $F\preceq_c D$, against \eqref{41}. So $b$ rejects both $V$ and $D$ against $J$, which implies $V\prec_b J$ and $D\prec_b J$. Then $b$ accepts $J$ against $F$, by (F3), and against $D$. This contradicts (4.2).
+
+\paragraph{$H=C$.} Suppose $H=B$. Then $F=C\cup W$ and $D$ is strictly inside $B$. For $w\in W$ we get $F-w\supseteq C\succeq_c B\succ_c D$, against (4.3).
+
+\medskip
+So \emph{$F=B\cup W$ and $C=D\cup W$}, with $W$ not empty. This is panel~1 of Figure~\ref{fig:idea}.
+
+\step{Step 5. Moving part of $A$}
+The good $e$ is a least good of $B\cup W$ for $b$, and $V=(B\cup W)-e$.
+
+\begin{equation}\tag{5.1}\label{51} D\preceq_b B\preceq_b V. \end{equation}
+The first part was shown in (i). For any $w\in W$, $B\subseteq F-w\preceq_b F-e=V$ by (F3).
+
+\begin{equation}\tag{5.2}\label{52} A\prec_b V. \end{equation}
+Otherwise $D\preceq_b V\preceq_b A$, and $b$ accepts $A$ against $D$ and against $F$, contradicting (4.2).
+
+(5.3) \emph{There is $y_0\in A$ with $V\prec_b (A-y_0)+e$.} By (4.3), $b$ rejects $V$ against $A+e$ or against $D$. Not against $D$, by \eqref{51}. So $V\prec_b(A+e)-y_0$ for some $y_0$, and $y_0\ne e$ by \eqref{52}.
+
+Now use Lemma~\ref{l:bal} for $E=A$ with $V$ on one side and $\{e\}$ on the other. It gives a split $A=T\cup A'$ with
+\begin{align}
+(A'-y)+e&\preceq_b V\cup T\quad(y\in A'), \tag{5.4}\label{54}\\
+V\cup(T-y)&\preceq_b A'+e\quad(y\in T). \tag{5.5}\label{55}
+\end{align}
+$T$ is not empty, since for $T=\varnothing$ and $y=y_0$, \eqref{54} contradicts (5.3). Fix any $t\in T$.
+
+\begin{equation}\tag{5.6}\label{56} T\prec_b\{e\}. \end{equation}
+We have $A'+t\subseteq A\prec_b V$. Exchange with $T-t$ on both sides, then use \eqref{55}:
+$A=(A'+t)\cup(T-t)\prec_b V\cup(T-t)\preceq_b A'+e$. Remove the common part $A'$.
+
+\begin{equation}\tag{5.7}\label{57} B\preceq_b V\preceq_b V\cup(T-t)\preceq_b A'+e. \end{equation}
+
+\emph{In the partition $(A'+e,\ V\cup T,\ D)$, $b$ accepts both of the first two parts.} Both are at least as good as $V$, hence as $D$. It remains to compare them with each other.
+\begin{itemize}
+\item $V\cup T$ against $A'+e$. Removing $y\in A'$ is \eqref{54}. Removing $e$ leaves $A'\subseteq A\prec_b V$.
+\item $A'+e$ against $V\cup T$. Removing $y\in T$ is \eqref{55}. Any $y\in V$ satisfies $\{t\}\preceq_b T\prec_b\{e\}\preceq_b\{y\}$. So removing $y$ leaves at most what removing $t$ leaves, by (F3), and \eqref{55} covers it.
+\end{itemize}
+
+\begin{equation}\tag{5.8}\label{58} V\cup T\prec_c D,\qquad A'+e\prec_c D,\qquad A'+e\prec_a D^\circ. \end{equation}
+If one of the two parts were at least as good as $D$ for $c$, the other would be worse than $D$ because $D$ is heavy. The former would be best for $c$, $b$ would accept the latter, and $D\in\G$, impossible. So $D$ is best for $c$, and since $b$ accepts $V\cup T$ we get $A'+e\in\G_D$. Use \eqref{31}.
+
+\emph{The bundle $K=D^\circ\cup T$ is critical.} Indeed $A'\prec_a A'+e\prec_a D^\circ$. Exchange with $T$: $A=A'\cup T\prec_a D^\circ\cup T$.
+
+\begin{equation}\tag{5.9}\label{59} K\prec_b D^\circ\cup W\preceq_b B. \end{equation}
+Any $w\in W$ has $T\prec_b\{e\}\preceq_b\{w\}\preceq_b W$, which gives the first part. For the second, $D^\circ\cup W=C-h$ and $b$ accepts $B$ against $C$.
+
+\step{Step 6. Four comparisons for the chooser}
+By \eqref{41} with $J=A$, $A\prec_c D\prec_c B\cup W$. Hence
+\begin{equation}\tag{6.1}\label{61} \text{not both } B\preceq_c D^\circ\text{ and }W\prec_c\{h\}, \end{equation}
+since the exchange lemma would give $B\cup W\prec_c D^\circ+h=D$.
+
+\begin{equation}\tag{6.2}\label{62} D^\circ\cup W\prec_c B+h. \end{equation}
+Suppose $B+h\preceq_c D^\circ\cup W$, and consider the division $(A\mid B+h,\ D^\circ\cup W)$. Person $b$ accepts $B+h$, because $b$ accepted $B$ against $A$, and $D^\circ\cup W\preceq_b B$. If also $A\preceq_c D^\circ\cup W$, the division is good and $c$'s bundle has one good fewer than $C$, against the choice in Step~1. So $D^\circ\cup W\prec_c A\prec_c D=D^\circ+h$, and therefore $W\prec_c\{h\}$. Moreover $B+h\preceq_c D^\circ\cup W\prec_c D^\circ+h$ gives $B\prec_c D^\circ$. This contradicts \eqref{61}.
+
+\begin{equation}\tag{6.3}\label{63} D^\circ\prec_c B. \end{equation}
+If $B\preceq_c D^\circ$, then $\{h\}\preceq_c W$ by \eqref{61}, and exchange gives $B+h\preceq_c D^\circ\cup W$, against \eqref{62}.
+
+\begin{equation}\tag{6.4}\label{64} T\prec_c\{e\}. \end{equation}
+If $\{e\}\preceq_c T$, then $F=V+e\preceq_c V\cup T\prec_c D$, against \eqref{41}.
+
+\medskip
+The complement of $K$ consists of $A'$, $h$, $B$ and $W$. We now split it in a way that depends on where $e$ lies and on how $b$ compares $h$ with $e$.
+
+\step{Step 7. The case $e\in W$}
+Write $W'=W-e$.
+
+\paragraph{7a. $\{h\}\prec_b\{e\}$.} Consider the partition $(K\cup W',\ A'+e,\ B+h)$.
+
+\emph{$b$ accepts $A'+e$.} Every good of $B$ is at least as good as $e$, so $h$ is a least good of $B+h$, and removing it leaves $B\preceq_b A'+e$ by \eqref{57}. Against $K\cup W'$: by \eqref{56}, \eqref{59}, \eqref{57}, $K\cup W'=D^\circ\cup T\cup W'\prec_b D^\circ\cup W\preceq_b B\preceq_b A'+e$.
+
+\emph{$B+h$ is best for $c$.} By \eqref{64} and \eqref{62}, $D^\circ\cup T\cup W'\prec_c D^\circ\cup W\prec_c B+h$. By \eqref{58} and \eqref{63}, $A'+e\prec_c D=D^\circ+h\prec_c B+h$.
+
+So $K\cup W'\in\G$, although it contains the critical set $K$. Contradiction.
+
+\paragraph{7b. $\{e\}\preceq_b\{h\}$.} Let $Y=(A'+h)\cup W'$ and $Z=B+e$. Here $e$ is a least good of $Z$, and $Z-e=B$. We have $B\preceq_b A'+e\preceq_b Y$, so $b$ accepts $Y$ against $Z$. By \eqref{59} both $Y$ and $Z$ are better than $K$ for $b$, so $b$ accepts both against $K$. Lemma~\ref{l:last} gives $Z\prec_c K$. But $K=D^\circ\cup T\prec_c B+e=Z$ by \eqref{63} and \eqref{64}. Contradiction.
+
+\step{Step 8. The case $e\in B$}
+Every $w\in W$ satisfies $\{e\}\preceq_b\{w\}$, so $A'+e\preceq_b A'\cup W$.
+
+\begin{equation}\tag{8.1}\label{81} T\preceq_c\{h\}. \end{equation}
+Suppose $\{h\}\prec_c T$ and consider $(D,\ A'\cup W,\ T\cup B)$. By \eqref{63}, $D=D^\circ+h\prec_c B\cup T$. As $D$ is heavy, $A'\cup W\prec_c D$, so $T\cup B$ is best for $c$. We check that $b$ accepts $A'\cup W$. Against $D$: $D\preceq_b B\preceq_b A'+e\preceq_b A'\cup W$. Against $T\cup B$, removing $y\in T$: $B\cup(T-y)\preceq_b V\cup(T-y)\preceq_b A'+e$ by \eqref{51} and \eqref{55}. Removing $y\in B$ leaves at most what removing $t$ leaves, because $\{t\}\preceq_b T\prec_b\{e\}\preceq_b\{y\}$. So $D\in\G$, impossible.
+
+\paragraph{8a. $\{h\}\preceq_b\{e\}$.} Let $Y=A'\cup W$ and $Z=B+h$. Here $h$ is a least good of $Z$, and $Z-h=B\preceq_b A'+e\preceq_b Y$, so $b$ accepts $Y$ against $Z$. Both are better than $K$ for $b$ by \eqref{59}. Lemma~\ref{l:last} gives $Z\prec_c K$. But $K=D^\circ\cup T\preceq_c B+h=Z$ by \eqref{63} and \eqref{81}. Contradiction.
+
+\paragraph{8b. $\{e\}\prec_b\{h\}$.} Let $Y=A'+h$ and $Z=F=B\cup W$. Here $e$ is a least good of $Z$, and $Z-e=V\preceq_b A'+e\prec_b Y$, so $b$ accepts $Y$ against $Z$. Both are at least as good as $B$, hence better than $K$ for $b$. Lemma~\ref{l:last} gives $F\prec_c K$. But $K=D^\circ\cup T\preceq_c D^\circ+h=D\prec_c F$ by \eqref{81} and \eqref{41}. Contradiction.
+
+\medskip
+All cases are impossible, and Theorem~\ref{thm:main} is proved.\qed
+
+\paragraph{Where consistency is used.} For $a$, comparisons are exchanged in Case~I, in Step~3 and to show that $K$ is critical. For $b$ this happens in Steps~5, 7 and~8, and in using the least good of a bundle. For $c$ it happens throughout, because heaviness rests on (F4). Theorem~\ref{thm:edge} shows that these uses cannot all be avoided.
+
+\section{A method}\label{sec:method}
+
+The proof chooses $A$ as the best bundle in a very long list. That list need not be searched. Start with \emph{any} good division and follow the proof. Wherever the proof says that something is impossible, it names a partition. Either that partition really is impossible, or it is a better division, and we continue from there.
+
+\begin{proof}[Proof of Theorem \ref{thm:alg}]
+Take $0\le\eps<\tfrac12$. The exact statement is the case $\eps=0$. Put $k=1-2\eps$.
+
+\emph{Preparation.} Multiply the values of $b$ by a common denominator, and those of $c$ likewise. This keeps the length of the input polynomial. Then replace each value $v(g)$ of $b$ and $c$ by $(m+1)\,v(g)+1$. The new value of $S$ is $(m+1)v(S)+|S|$. So every good has positive value, and a comparison true for the new whole numbers is true for the old ones. The values of $a$ are left as they are, with ties and zeros. If $N=0$, then $a$ accepts everything and the start below is a solution. Let $N\ge1$.
+
+\emph{Start.} Hand out the goods in decreasing order of value to $b$, each to the part that is then poorest for $b$. When a good $g$ is added to a part $S$, both other parts are worth at least $S$ to $b$, and $g$ is a least good of $S+g$. So $b$ accepts all parts at every stage. Person $c$ takes a best part.
+
+\emph{Improvements.} Keep a good division $(A\mid B,C)$, and let $\alpha=a(A)$. A good division $(A_1\mid B_1,C_1)$ \emph{improves} it if
+\begin{enumerate}[label=(I\arabic*)]
+\item $a(A_1)>(1+\eps/2)\,\alpha$, or
+\item $A_1$ strictly contains $A$, or
+\item $A_1=A$ and $C_1$ has fewer goods than $C$.
+\end{enumerate}
+No improvement lowers $\alpha$. Each (I1) raises the whole number $\alpha\le N$, so for $\eps=0$ there are at most $N$ of them. For $\eps>0$ the first may start from $\alpha=0$; after it $\alpha\ge1$, and each later one multiplies $\alpha$ by more than $1+\eps/2$. So there are at most $J$. Between two of them there are at most $m$ steps (I2), as $A$ grows, and between those at most $m$ steps (I3), as $C$ shrinks. With the last round, this makes at most $(J+1)(m+1)^2$ rounds, with $J=N$ for $\eps=0$.
+
+\emph{One round.} Call $K$ \emph{critical} if $a(K)>(1+\eps)\alpha$. We show that a round finds a solution or an improvement. If a critical bundle, or one strictly containing $A$, turns up in the first place of a good division, this is (I1) or (I2). In Lemmas~\ref{l:cut} to~\ref{l:five} the hypothesis ``critical'' was used only to exclude this. So those lemmas hold for all such bundles, unless an improvement is found. Now go through the steps.
+
+\emph{Step 1.} If no $C-g$ and no $B-g$ is critical, then each is worth at most $(1+\eps)\alpha$ to $a$. Since $(1+\eps)(1-2\eps)\le1$, we have a solution. Otherwise take $H=C$ if some $C-g$ is critical, and $H=B$ if not. Remove goods from a critical $H-g$ as long as it stays critical. This gives $D$, and $a(D-x)\le(1+\eps)\alpha$ for all $x\in D$. In Case~I, either $(A\mid D,C\cup W)$ is a solution, or we find good divisions with $P$ and $Q$ in the first place and
+$a(P)+a(Q)\ge a(A)+a(D)>(2+\eps)\alpha$, so one of them is (I1).
+
+\emph{Step 2.} The set $L$ is found by removing goods one at a time. The rest is unchanged.
+
+\emph{Step 3.} Let $\theta=a(D^\circ)\le(1+\eps)\alpha$, and let $a(P)\ge a(Q)$. If $a(P)\ge k\theta$, then $(P\mid Q,D)$ is a solution. Otherwise $a(R)<2k\theta$. Then any good division $(X\mid Y,D)$ with $a(X)\ge k\theta$ has $a(Y)<k\theta\le a(X)$ and is a solution. So we may assume $a(X)<k\theta$ for every such division that is met.
+
+\emph{Step 4.} Start with $(J,F)=(A,R\less A)$. As long as $b$ accepts some $F-g$ against $J+g$ and $D$, move $g$ from $F$ to $J$. There are at most $m$ moves, and afterwards the first part of (4.3) holds. In \eqref{41}, if $D$ is best for $c$, then $a(J)\ge\alpha\ge\theta/(1+\eps)\ge k\theta$ gives a solution. The rest concerns $b$ and $c$ only.
+
+\emph{Step 5.} The split of $A$ is found by single moves (see below). By \eqref{58} we have $a(A')\le a(A'+e)<k\theta$. So $\theta>0$, and $D$ has at least two goods. As $h$ is a least one, $\theta\ge a(D)/2>(1+\eps)\alpha/2$. Hence
+\[ a(K)=\theta+\alpha-a(A')>\alpha+2\eps\theta\ge\alpha+\eps(1+\eps)\alpha\ge(1+\eps)\alpha, \]
+and $K$ is critical.
+
+\emph{Steps 6 to 8.} In \eqref{62}, the division $(A\mid B+h,C-h)$ is (I3). In 7a the bundle $K\cup W'$ is worth at least $a(K)$ to $a$, so this is (I1). In 7b, 8a and 8b, the two partitions in the proofs of Lemmas~\ref{l:cut} and~\ref{l:last} contain an (I1). All other comparisons concern $b$ and $c$ and are exact.
+
+\emph{Balancing by single moves.} For Lemma~\ref{l:bal}, let $\delta>0$ be the difference in $b$'s value between the better and the worse of $U\cup T$ and $U'\cup T'$. If the lemma's condition fails, move the least movable good $y$ of the better side across. Failure means $\delta>b(y)>0$, so the new difference $|\delta-2b(y)|$ is smaller than $\delta$. The worse side improves. If the order of the two sides flips, the new difference is below $b(y)$. Every good moved later is worth less than the difference at that time, so $y$ never moves again. There are therefore at most $m$ flips, at most $m$ moves between flips, and at most $m(m+1)$ moves in all.
+
+A round examines polynomially many partitions, each by comparing sums of whole numbers of polynomial length.
+\end{proof}
+
+Two features may matter in use. The number of rounds depends on the values of only \emph{one} of the three people, and that can be either of the two who are not the chooser. In the approximate version only that person's guarantee is weakened. For $\eps=\tfrac1{20}$ and any $N\ge1$, person $a$ is sure of $90\%$ of what exact EFX requires after a number of rounds that grows with $\log N$.
+
+\paragraph{Credit and what is open.} Chaudhury, Garg and Mehlhorn already gave a pseudo-polynomial method for EFX with three additive people \cite{CGM}. Counting only improvements by a fixed factor is the device of \cite{Charity}. For repairing a partition by single moves, \cite{Repair} proves a better bound, at most $m$ moves. What we add is the exact envy-free person beside an exact EFX person. We do not know whether an exact division can always be found in polynomial time. For three-person EFX without a chooser, the fastest known method was described as pseudo-polynomial in \cite{EF2X}, and we found no later improvement; \cite{BF} also describe the question as open.
+
+The program \texttt{share.py} in the package carries out this method, checks its answer against the definition, and prints the comparisons. For the flat of Section~1 it returns the division found there, in one round.
+
+\section{Where the promise fails}\label{sec:edge}
+
+A finite list of divisions can be examined completely, and in each example below every division fails. Goods are numbered from~1.
+
+\paragraph{(a) An inconsistent chooser: six goods.}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+good & 1&2&3&4&5&6\\\midrule
+$a$ & 143&61&57&50&114&9\\ $b$ & 61&30&13&173&101&81\\\bottomrule
+\end{tabular}
+\end{center}
+The chooser ranks the 64 bundles as printed in Appendix~\ref{app:ranks}. Of the 729 divisions, 83 are EFX for both $a$ and $b$. In each of the 83 the chooser strictly prefers another bundle.
+Nineteen of them are EFX for all three, so it is freedom from envy that is lost, not EFX.
+
+\emph{Six is the smallest number.} For up to five goods and any increasing preferences of $a$ and $b$, one partition can be fixed that suits them whichever part the chooser takes. This is proved in recent public notes, with the exact threshold \cite{Dugongue,Nara,Atashbar}. For strict comparative orders we confirmed it by examining all $35{,}773{,}920$ pairs of orders on five goods, up to renaming; this covers additive values, whose ties can be broken consistently. The known failures of a \emph{fixed} partition from six goods on are necessary for our example, but do not give it, since here the partition may depend on what the chooser wants.
+
+\paragraph{(b) An inconsistent pair: seven goods.} The chooser is additive and gives the goods the values $53$, $58$, $109$, $113$, $122$, $132$ and $142$. The rankings of $a$ and $b$ are in Appendix~\ref{app:ranks}. Of the 2{,}187 divisions, 202 are EFX for $a$ and $b$, and the chooser envies in all of them. Again plain EFX survives, in 31 divisions. We do not claim that seven is the smallest number. If only \emph{one} of $a$ and $b$ is inconsistent we have neither a proof nor a counterexample.
+
+\paragraph{Diminishing returns do not help.} A ranking of $n$ bundles in which larger bundles are strictly better can be realised by a submodular value function, one with diminishing returns: give the bundle of rank $r$, counted from $0$, the value $2^n-2^{n-r}$. Constructions of this kind are known; see Hosseini, Khurana, Pathak and Vaish \cite{HKPV}, and Akrami et al.\ \cite{NotExist}, who obtain the narrower class of weighted coverage valuations and trace the idea to Kreps and Nehring. The values $v=2^r-1$ give a supermodular function, because $S+g+h$ has a higher rank than $S+g$ and $S+h$, so that $v(S+g+h)\ge 2\max(v(S+g),v(S+h))+1$, which is more than $v(S+g)+v(S+h)$. That increasing preferences have supermodular representations is, in essence, in Chambers and Echenique \cite{CE}. EFX and envy only compare bundles. So (a) and (b) hold for submodular and for supermodular values.
+
+\paragraph{(c) A pecking order: four goods.} Suppose the first person must envy nobody, the second must not envy the third and must be EFX towards the first, and the third must be EFX. With one deletion of the envious person's choosing (EF1) in place of EFX, taking turns gives all of this. With EFX it fails:
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+good & 1&2&3&4\\\midrule
+first & 4&2&3&1\\ second & 2&2&3&2\\ third & 3&1&1&2\\\bottomrule
+\end{tabular}
+\end{center}
+None of the 81 divisions meets the demands. If the second person is only promised EFX, one does. With up to three goods the demands can be met: each person in turn takes one good.
+
+\paragraph{(d) Chores: eight.} For chores the numbers are costs. A person is EFX if their own bundle, without any one chore, costs them no more than any other bundle.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+chore & 1&2&3&4&5&6&7&8\\\midrule
+$a$ & 3&15&24&136&358&171&500&294\\ $b$ & 20&4&7&235&166&500&56&203\\ chooser & 35&48&55&239&247&304&332&500\\\bottomrule
+\end{tabular}
+\end{center}
+This example is from our earlier release \cite{Chores}. Of the 6{,}561 divisions, 36 are EFX for all three, and in none of them is the chooser envy-free. That release also reports that the promise can be kept for up to seven chores; the case of seven rests on a solver run without an independent certificate. For goods it can be kept for every number.
+
+\begin{proof}[Proof of Theorem \ref{thm:edge}]
+The stated numbers are verified by enumeration, and the two thresholds were explained above. It remains to pass to larger numbers. Add $k$ new goods (or chores). Let each person compare bundles by the old goods first, and by the number of new goods only in case of a tie. For whole-number values or ranks $v$ this is the value $(k+1)\,v(S\cap\text{old})+|S\cap\text{new}|$, which is again additive if $v$ is. Suppose a division of the larger set met the demands. Every demand has the form $v'(S)\le v'(T)$, possibly after deleting a good. Restricted to old goods it gives $(k+1)\bigl(v(S)-v(T)\bigr)\le k$, that is, $v(S)\le v(T)$. So the restricted division would meet the demands of the small example, which is impossible. In (a) and (b), break the remaining ties of the new rankings in any way. This makes the demands only stricter, and the formulas above apply.
+\end{proof}
+
+\section{Relation to earlier work}\label{sec:related}
+
+\paragraph{Nearest statements.} Hosseini, Khurana, Pathak and Vaish \cite{HKPV} show, in the proof of their Theorem~4 for three people, that one person can choose first and be envy-free, a second be EFX, and the third receive their maximin share, which is what they could secure by cutting and choosing last. Their Corollary~1 extends this to increasing values for the first two. Theorem~\ref{thm:main} has EFX for the third as well. By Theorem~\ref{thm:edge}(a), this stronger promise does not extend to an increasing chooser. Babaioff and Frosh \cite{BF} construct divisions among three additive people in which a chooser takes a top bundle and one other person is EFX; the third has the maximin share and an ``epistemic'' form of EFX. Bu, Li, Liu, Song and Tao \cite{Prior} ask that chosen people envy none of the others, with EF1 for everybody; for additive values, taking turns achieves it. Arunachaleswaran, Barman and Rathi \cite{Secretive} obtain EF1 even when the chooser's tastes are unknown. Atashbar \cite{Atashbar} has a three-person theorem with a chooser who counts the goods of a fixed set.
+
+\paragraph{EFX for three.} The notion is due to Caragiannis et al.\ \cite{MNW}. After \cite{CGM}, Berger et al.\ \cite{BCFF} covered nice cancelable valuations, Akrami et al.\ \cite{Akrami22} found a much simpler proof with weaker assumptions, and Alkassar, Ashuri, Fouz and Mehlhorn \cite{AAFM} weakened them again. In general EFX can fail, already for three people and eight goods \cite{NotExist}. Theorem~\ref{thm:main} does not follow from these theorems by an argument that ignores consistency: example (b) satisfies the assumptions of \cite{Akrami22}, and the promise fails there.
+
+\paragraph{What the proof owes to others.} The set-up follows ``Proof One'' of \cite{AAFM}: a most valuable feasible bundle, a minimal infeasible subset of a one-good deletion, and the balanced cut of their Lemma~4, Claim~1, which is part (i) of our Step~2. The starting partition and the cutting tools go back to Plaut and Roughgarden \cite{PR}, and starting from a division in which one person takes a favourite is in \cite{Akrami22,AAFM}. The argument of \cite{AAFM} does not finish here, because its last claim lets one person hold either of two acceptable bundles, and an envy-free person must hold the better one. Choosing $c$'s bundle smallest, Case~I, the use of heaviness, and Steps~3 to~8 replace that claim. We did not find them elsewhere.
+
+\paragraph{Our earlier releases.} The contrast with chores rests on \cite{Chores}. A companion release \cite{PMMS} treats pairwise maximin shares for three people and up to eight goods, a different guarantee.
+
+\paragraph{How far the search went.} We found no earlier statement of Theorem~\ref{thm:main} in the literature and public repositories searched up to 31 December 2026. One record remains unread: a deposit of 27 December entitled ``Complete EFX allocations with one free agent, and for four agents and 11 goods'' \cite{Deniz}, whose files are restricted. Its title could describe a related result. Of \cite{CE} we read only the abstract, and we cite \cite{KPS} through \cite{Repair}.
+
+\section{What follows, and what does not}\label{sec:limits}
+
+\paragraph{Any of the three can be the one.} There are three divisions, one favouring each person, all EFX for everybody. Drawing one by lot gives an outcome that is always EFX, and gives each person at least one chance in three of envying nobody. This is \emph{not} the same as being envy-free on average, a different property studied in \cite{BF,Aziz}. With additive values the chooser's bundle is also worth at least a third of everything, being the best of three.
+
+\paragraph{What might change in practice.} Suppose three heirs, housemates or departments divide things by points. The organiser can promise one of them, chosen in advance, freedom from envy at no cost to the EFX guarantee of the others. That could honour a prior claim, or settle a dispute about who should come first. The organiser should \emph{not} promise a full order of precedence with EFX, should not commit to a partition before hearing the chooser once there are six or more things, and should not carry the promise over to chores.
+
+\paragraph{Limits.}
+\begin{itemize}
+\item \emph{Three people only.} Whether four additive people can be promised one envy-free share and three EFX shares is open. A recent preprint gives a proof, reported as checked in Lean~4, of EFX for four additive people \cite{Four}, without an envy-free person.
+\item \emph{Honest reports.} The method takes the numbers as given. Someone who knows the others' numbers may gain by misreporting.
+\item \emph{Some envy remains.} EFX allows envy of a single prized thing, as Ash envies the bicycle. One very valuable object still goes to one person.
+\item \emph{No money, no sharing of a single thing.} Where payments or taking turns with an object are possible, better solutions may exist.
+\item \emph{Consistency is an assumption.} Things that are useful only together, or that replace one another, can violate it.
+\item \emph{Efficiency is not promised.} Another division might be better for all three.
+\item \emph{Two questions stay open here:} exact polynomial time, and the case of exactly one inconsistent person other than the chooser.
+\end{itemize}
+
+\section{How the results were checked}\label{sec:checks}
+
+\paragraph{Formal proof.} Theorem~\ref{thm:main} and Corollary~\ref{cor:add} are proved in Lean~4 (version 4.32.1) with the Mathlib library, in the file \texttt{Orders.lean}. The formal proof follows Sections~\ref{sec:tools} and~\ref{sec:proof}. The statements are \texttt{comparative}, \texttt{additive}, \texttt{compatible} and \texttt{monotone\_of\_additive}, and \texttt{Check.lean} restates the first two in elementary terms. The file \texttt{Boundary.lean} proves the four examples of Section~\ref{sec:edge} at their stated sizes, with the submodular and supermodular functions, and a five-good comparative order that no additive values reproduce. Only the three standard axioms of Lean are used (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+\paragraph{Not formally verified.} Theorem~\ref{thm:alg} and the program; the general passage to larger numbers in Theorem~\ref{thm:edge}; that six in (a) and four in (c) are the smallest numbers; the counts quoted in Section~\ref{sec:edge}; and the examination of all pairs of orders on five goods. These rest on the proofs given here and on ordinary programs.
+
+\paragraph{Rerunning.} The package is at \href{https://doi.org/10.5281/zenodo.25838677}{\nolinkurl{doi:10.5281/zenodo.25838677}} and at
+\begin{center}\small\url{https://github.com/ipitchford/favourite-share-for-one-fair-shares-for-two}\end{center}
+\noindent The command \texttt{./verify.sh} needs only Python. It enumerates every example, checks the worked example, compares \texttt{share.py} with the literal definition on random, tie-heavy and non-additive cases, replays stored cases that reach the rare steps of the proof, and runs four controls that must fail. The command \texttt{./verify.sh full} adds the Lean proofs, a check of their axioms, a file of false statements that Lean must reject, and the five-good examination.
+
+\paragraph{Status.} The proofs, the paper and the programs were prepared with extensive use of AI systems. Theorem~\ref{thm:main} and Corollary~\ref{cor:add} are checked by Lean; the other proofs and the programs were checked by separate AI-assisted review and recomputation. No review by a human specialist is recorded, and the paper has not been peer reviewed.
+
+\appendix
+\section{The three rankings}\label{app:ranks}
+
+A bundle has the code $\sum 2^{\,i-1}$ over its goods $i$. For example $\{1,3,4\}$ has code $1+4+8=13$. The rank of the bundle with code $n$ is found in the row and
+column whose labels add up to $n$. A larger number means a better bundle. The same numbers are in \texttt{checks/examples.json} and in \texttt{Boundary.lean}.
+
+\input{ranks}
+
+\bibliographystyle{plainurl}
+{\small\raggedright\renewcommand{\path}[1]{\mbox{\ttfamily\detokenize{#1}}}
+\bibliography{refs}\par}
+\end{document}

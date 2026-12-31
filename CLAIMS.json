@@ -1,0 +1,80 @@
+{
+ "schemaVersion": "1.0",
+ "release": "favourite-share-for-one-fair-shares-for-two",
+ "version": "0.1.0-candidate",
+ "doi": "10.5281/zenodo.25838677",
+ "conceptDoi": "10.5281/zenodo.25838676",
+ "authors": [
+  "Anonymous"
+ ],
+ "status": "unrefereed candidate; AI-assisted; main theorem and printed examples checked in Lean 4, other results proved in the paper only; not peer reviewed",
+ "setting": "Three people divide a finite set of indivisible goods completely, without money. A comparative order is a complete transitive relation on bundles in which every good is at least as good as nothing, and adding the same good to two bundles never changes their order. EFX: envy of another bundle disappears after the removal of any one good from it, worthless goods included.",
+ "claims": [
+  {
+   "id": "theorem-1",
+   "paperLocation": "Theorem 1, Sections 2 to 4",
+   "statement": "If three people have comparative orders on the bundles of a finite set of goods, the goods can be divided among them so that a prescribed person is envy-free and the other two are EFX.",
+   "evidence": "written proof; Lean 4 proof EFXOrders.comparative in lean/Orders.lean, restated as check_orders in lean/Check.lean"
+  },
+  {
+   "id": "corollary-2",
+   "paperLocation": "Corollary 2, Section 2",
+   "statement": "The same holds for all nonnegative additive values, and for every value function that never contradicts a comparative order.",
+   "evidence": "written proof; Lean 4 proofs EFXOrders.additive, compatible and monotone_of_additive"
+  },
+  {
+   "id": "theorem-3",
+   "paperLocation": "Theorem 3, Sections 2 and 5",
+   "statement": "With whole-number values of total N for one of the two EFX people and nonnegative rational values for the others, a division of m goods is found in at most (N+1)(m+1)^2 rounds, each of polynomial time. With the guarantee of that one person weakened by a factor 1-2e, 0 < e < 1/2, at most (J+1)(m+1)^2 rounds are needed, with J = 0 if N = 0 and J = 1 + log N / log(1+e/2) otherwise.",
+   "evidence": "written proof, not in Lean; share.py is tested by checks/method.py"
+  },
+  {
+   "id": "theorem-4",
+   "paperLocation": "Theorem 4, Sections 2 and 6",
+   "statement": "The promise can fail for every number of goods from 6 with an arbitrary strictly increasing chooser and two additive people; from 7 with an additive chooser and two strictly increasing people; from 4, all additive, if the second person must also not envy the third; and for every number of additive chores from 8. The increasing functions may be submodular, or supermodular.",
+   "evidence": "enumeration (checks/boundary.py) and Lean 4 (lean/Boundary.lean) at the printed sizes; written proof for larger sizes"
+  },
+  {
+   "id": "thresholds",
+   "paperLocation": "Theorem 4 and Section 6",
+   "statement": "Six is the smallest number for an inconsistent chooser, and four for a strict order of priority.",
+   "evidence": "six: public notes by others (cited in the paper) and an examination of all pairs of strict comparative orders on five goods, up to renaming (checks/threshold.py); four: written argument; neither is in Lean"
+  }
+ ],
+ "illustrationsNotProofs": [
+  "The example of the flat (checks/example.py enumerates its 729 divisions).",
+  "The number of rounds seen in random tests."
+ ],
+ "open": [
+  "Four people with one of them envy-free and the other three EFX.",
+  "An exact division in polynomial time.",
+  "The case in which exactly one person other than the chooser is inconsistent.",
+  "Whether seven is the smallest number in Theorem 4 (b)."
+ ],
+ "notClaimed": [
+  "Absolute priority. The searches had a limited scope and one related record is restricted.",
+  "Freedom from envy on average when the favoured person is drawn by lot.",
+  "Honest reporting as the best strategy.",
+  "Efficiency of the division.",
+  "Formal verification of Theorem 3, of share.py, or of Theorem 4 beyond the printed sizes.",
+  "EFX for three people as a result of this paper: it is the theorem of Chaudhury, Garg and Mehlhorn."
+ ],
+ "dependencies": [
+  {
+   "name": "Python 3.10 or later, standard library",
+   "role": "share.py and the checks"
+  },
+  {
+   "name": "Lean 4.32.1 and Mathlib v4.32.1",
+   "role": "formal proofs"
+  }
+ ],
+ "verification": {
+  "workingDirectory": ".",
+  "command": "./verify.sh full",
+  "expectedFinalLine": "FULL CHECKS PASSED",
+  "expectedExitStatus": 0,
+  "approximateTime": "On an Apple M2 computer it took under two minutes with the library already present, and about six and a half minutes with the download.",
+  "shorter": "./verify.sh takes about 20 seconds, needs only Python, and ends with QUICK CHECKS PASSED"
+ }
+}
