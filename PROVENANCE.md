@@ -9,6 +9,8 @@
 
 **README.md and AI_INDEX.md.** A line on version, licence and DOI and lists of the added files were inserted. In README.md, the words on the restricted record were changed to “was not read”. The rest is unchanged.
 
+**ENVIRONMENT.md.** The runs made at publication were added.
+
 **Programs, data, Lean files and recorded output.** Unchanged, byte for byte.
 
 ## Files written for publication

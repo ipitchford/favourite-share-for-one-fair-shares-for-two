@@ -74,7 +74,7 @@
   "command": "./verify.sh full",
   "expectedFinalLine": "FULL CHECKS PASSED",
   "expectedExitStatus": 0,
-  "approximateTime": "On an Apple M2 computer it took under two minutes with the library already present, and about six and a half minutes with the download.",
+  "approximateTime": "With the download it took under seven minutes on an Apple M2 computer and under three minutes on the Linux machine of the automatic check.",
   "shorter": "./verify.sh takes about 20 seconds, needs only Python, and ends with QUICK CHECKS PASSED"
  }
 }
